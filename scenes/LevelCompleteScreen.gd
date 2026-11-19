@@ -42,9 +42,14 @@ func _show_current_rank() -> void:
 		congrats_label.text = "¡Ascenso obtenido por servicio distinguido!"
 		next_button.text = "Ir al desafío de memoria histórica"
 		next_button.disabled = false
+	elif GameManager.completed_minigames == 3:
+		# Queda pendiente la travesía de la cordillera (misión 4)
+		congrats_label.text = "¡Ascenso obtenido por servicio distinguido!"
+		next_button.text = "Ir a la travesía de la cordillera"
+		next_button.disabled = false
 	else:
-		# No quedan misiones en la demo: el destino es el Museo
-		congrats_label.text = "¡Campaña completada por ahora!"
+		# Campaña completa: el destino es el Museo
+		congrats_label.text = "¡Campaña completada! Sos Granadero Honorario del Ejército de los Andes."
 		next_button.text = "Visitar el Museo del Libertador"
 		next_button.disabled = false
 
@@ -54,5 +59,7 @@ func _on_next_pressed() -> void:
 			get_tree().change_scene_to_file("res://scenes/Level2_Consejo.tscn")
 		2:
 			get_tree().change_scene_to_file("res://minigames/memory_challenge/Main.tscn")
+		3:
+			get_tree().change_scene_to_file("res://scenes/Level4_Travesia.tscn")
 		_:
 			get_tree().change_scene_to_file("res://scenes/MuseoDelLibertador.tscn")

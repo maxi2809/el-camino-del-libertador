@@ -37,5 +37,15 @@ func start_music() -> void:
 func set_volume(db: float) -> void:
 	_player.volume_db = db
 
+# Silencia la banda sonora mientras se reproduce un video (logro o
+# ceremonia) para que no tape el audio del video. La pausa conserva la
+# posición exacta del tema: al terminar el video, sigue donde estaba.
+func pause_for_video() -> void:
+	if _player.playing and not _player.stream_paused:
+		_player.stream_paused = true
+
+func resume_after_video() -> void:
+	_player.stream_paused = false
+
 func stop_music() -> void:
 	_player.stop()

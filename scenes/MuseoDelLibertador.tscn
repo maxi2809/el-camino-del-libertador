@@ -62,7 +62,6 @@ size_flags_vertical = 3
 [node name="CeremonyVideo" type="VideoStreamPlayer" parent="Margin/VBoxContainer/VideoArea"]
 custom_minimum_size = Vector2(640, 360)
 expand = true
-autoplay = true
 stream = ExtResource("2_video")
 
 [node name="BottomRow" type="HBoxContainer" parent="Margin/VBoxContainer"]

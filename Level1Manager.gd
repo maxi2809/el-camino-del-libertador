@@ -47,11 +47,8 @@ func _ready() -> void:
 	_refill_pool()
 	# El avatar usa el tono elegido en la creación de personaje
 	$PlayerToken/Body.texture = load("res://assets/gdd/avatar_skin_%d.png" % UserData.avatar_skin)
-	$WinLayer/Center/Panel/VBox/BtnContinue.pressed.connect(_on_continue)
+	$WinLayer/BtnContinue.pressed.connect(_on_continue)
 	$FailLayer/Center/Panel/VBox/BtnRetry.pressed.connect(_on_retry)
-	# El video del logro se reproduce en bucle mientras el panel esté visible
-	var logro_video: VideoStreamPlayer = $WinLayer/Center/Panel/VBox/LogroVideo
-	logro_video.finished.connect(logro_video.play)
 	_update_hud()
 	_update_timer_label()
 	active = true
@@ -149,8 +146,17 @@ func _freeze_gameplay() -> void:
 func _win() -> void:
 	_freeze_gameplay()
 	win_layer.visible = true
-	# Reproduce el video del logro obtenido (queda en bucle, ver _ready)
-	$WinLayer/Center/Panel/VBox/LogroVideo.play()
+	# La banda sonora se silencia durante el video del logro
+	MusicPlayer.pause_for_video()
+	# El video del logro ocupa TODA la pantalla y se reproduce UNA sola vez;
+	# al terminar aparece el botón para avanzar.
+	var video: VideoStreamPlayer = $WinLayer/LogroVideo
+	video.finished.connect(_on_logro_video_finished, CONNECT_ONE_SHOT)
+	video.play()
+
+func _on_logro_video_finished() -> void:
+	MusicPlayer.resume_after_video()
+	$WinLayer/BtnContinue.visible = true
 
 func _lose() -> void:
 	_freeze_gameplay()

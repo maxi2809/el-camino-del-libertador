@@ -153,15 +153,55 @@ func victory_screen():
 	GameManager.add_score(score)
 	GameManager.check_promotion()
 
-	var panel = AcceptDialog.new()
-	panel.title = "Victoria"
-	panel.dialog_text = \
-		"¡Ganaste!\n\n" + \
-		"Puntaje: " + str(score) + "\n" + \
-		"Tiempo restante: " + str(time_left)
-	add_child(panel)
-	panel.confirmed.connect(_on_victory_confirmed)
-	panel.popup_centered()
+	# Video del logro en TODA la pantalla: una sola vez y al terminar
+	# aparece el botón para avanzar.
+	_show_logro_video()
+
+func _show_logro_video() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 10
+	add_child(layer)
+
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.92)
+	layer.add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var video := VideoStreamPlayer.new()
+	video.expand = true
+	video.stream = load("res://assets/video/logro_obtenido.ogv")
+	layer.add_child(video)
+	video.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var btn := Button.new()
+	btn.text = "Ver mi ascenso"
+	btn.visible = false
+	btn.pressed.connect(_on_victory_confirmed)
+	layer.add_child(btn)
+	btn.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	btn.offset_left = -150.0
+	btn.offset_right = 150.0
+	btn.offset_top = -104.0
+	btn.offset_bottom = -52.0
+	btn.add_theme_font_size_override("font_size", 28)
+	btn.add_theme_color_override("font_color", Color(0.0666667, 0.0980392, 0.192157, 1))
+	btn.add_theme_color_override("font_hover_color", Color(0.0666667, 0.0980392, 0.192157, 1))
+	btn.add_theme_color_override("font_pressed_color", Color(0.0666667, 0.0980392, 0.192157, 1))
+
+	# La banda sonora se silencia durante el video del logro
+	MusicPlayer.pause_for_video()
+	video.finished.connect(_on_logro_video_finished, CONNECT_ONE_SHOT)
+	video.play()
+
+func _on_logro_video_finished() -> void:
+	MusicPlayer.resume_after_video()
+	# El botón para avanzar aparece recién terminado el video
+	# (el CanvasLayer es el último hijo agregado; su botón es único)
+	_get_logro_btn().visible = true
+
+func _get_logro_btn() -> Button:
+	var layer: CanvasLayer = get_child(get_child_count() - 1)
+	return layer.get_child(layer.get_child_count() - 1) as Button
 
 func _on_victory_confirmed() -> void:
 	get_tree().change_scene_to_file("res://scenes/LevelCompleteScreen.tscn")

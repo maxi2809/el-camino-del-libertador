@@ -78,7 +78,7 @@ Splash (sting sincronizado) → Login → Creación de avatar
   → N1 Campamento del Plumerillo ──► ⭐ SOLDADO
   → N2 Consejo del Saber ──────────► ⭐⭐ CABO
   → N3 Desafío de memoria ─────────► ⭐⭐⭐ SARGENTO
-  → N4 (Misión 4 — por diseñar) ───► ⭐⭐⭐⭐⭐ GRANADERO HONORARIO
+  → N4 Travesía de la Cordillera ──► ⭐⭐⭐⭐⭐ GRANADERO HONORARIO
   → MUSEO DEL LIBERTADOR (meta final) → "Volver al inicio" reinicia
 ```
 
@@ -113,11 +113,24 @@ Splash (sting sincronizado) → Login → Creación de avatar
 - **Mecánica**: memorama 4×4 con **reversos del mosaico del logo oficial**.
 - **HUD**: puntaje animado y tiempo (rojo en los últimos 10 s), grilla centrada.
 
-### 🗺️ Nivel 4 — *(por diseñar)*
-Cuarto reto del mapa de campaña para alcanzar el rango **GRANADERO
-HONORARIO**. Candidatos del GDD: el orden de la marcha por los pasos
-(organización de columnas) o una travesía por la cordillera evitando
-riesgos. Queda reservado en `check_promotion()` (caso `4`).
+### 🗺️ Nivel 4 — La Travesía de la Cordillera *(implementado)*
+- **Mecánica**: el granadero escala hacia la cima de los Andes (2.800 m →
+  5.000 m en 60 segundos), moviéndose con **← → / A–D**.
+- **Riesgos que caen desde arriba**: *Derrumbe*, *Ventisca* y *Abismo* — cada
+  vez más frecuentes a medida que se sube (intervalo 2,4 s → 1,0 s). Si
+  alcanzan al avatar, se resta **energía (−30)** (destello rojo).
+- **Suministros**: Poncho, Pólvora y Charqui siguen apareciendo; cada uno
+  rescatado suma **10 puntos**.
+- **Energía**: se inicia con **100** y se ve como una barra dorada en el HUD
+  (roja cuando queda menos del 35 %). Al azar (cada 7–12 s) aparece el
+  alimento energizante **«Frutas Secas Energéticas»** que recupera **+25**.
+- **Victoria**: sobrevivir la travesía → video del logro en pantalla
+  completa (una sola vez, banda sonora silenciada) + **«Recibir mi
+  ascenso»** → rango **GRANADERO HONORARIO DEL EJÉRCITO DE LOS ANDES**.
+  Bonus final: **1 punto por cada punto de energía** restante.
+- **Derrota** (energía en cero): mensaje motivador + **«Jugar nuevamente»**.
+- **Parámetros exportables**: `traverse_time` (60), `start_altitude` (2800),
+  `summit_altitude` (5000), `max_energia` (100).
 
 ### 🏛️ Meta final — Museo del Libertador *(implementado)*
 - **Video de la ceremonia de entrega del diploma** como pieza central (640×360, en bucle).
@@ -184,7 +197,6 @@ riesgos. Queda reservado en `check_promotion()` (caso `4`).
 
 | Prioridad | Ítem |
 |:---:|---|
-| Alta | Misión 4 → rango **GRANADERO HONORARIO** alcanzable |
 | Alta | Persistencia de progreso en `user://` (JSON) |
 | Media | Tipografías Cinzel/Montserrat/Nunito como tema global |
 | Media | Capturas reales de gameplay en el README |

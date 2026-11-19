@@ -1,0 +1,251 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://Level4Manager.gd" id="1_mgr"]
+[ext_resource type="Script" path="res://PlayerToken.gd" id="2_tok"]
+[ext_resource type="Texture2D" path="res://assets/gdd/avatar_skin_0.png" id="3_skin"]
+[ext_resource type="VideoStream" path="res://assets/video/logro_obtenido.ogv" id="4_logro"]
+[ext_resource type="Texture2D" path="res://assets/gdd/collect_poncho.png" id="5_icoponcho"]
+[ext_resource type="Texture2D" path="res://assets/gdd/collect_polvora.png" id="6_icopolvora"]
+[ext_resource type="Texture2D" path="res://assets/gdd/collect_charqui.png" id="7_icocharqui"]
+
+[sub_resource type="RectangleShape2D" id="CatchRect"]
+size = Vector2(230, 240)
+
+[sub_resource type="StyleBoxFlat" id="SB_panel"]
+content_margin_left = 34.0
+content_margin_top = 26.0
+content_margin_right = 34.0
+content_margin_bottom = 26.0
+bg_color = Color(0.078, 0.11, 0.204, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.851, 0.643, 0.255, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="SB_btn"]
+content_margin_left = 26.0
+content_margin_top = 10.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+bg_color = Color(0.851, 0.643, 0.255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="SB_btn_pressed"]
+content_margin_left = 26.0
+content_margin_top = 10.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+bg_color = Color(0.72, 0.52, 0.18, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Level4_Travesia" type="Node2D"]
+script = ExtResource("1_mgr")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.066, 0.098, 0.192, 1)
+
+[node name="DistantRange" type="Polygon2D" parent="."]
+color = Color(0.18, 0.22, 0.34, 1)
+polygon = PackedVector2Array(0, 720, 0, 500, 160, 390, 320, 460, 480, 350, 640, 440, 800, 340, 960, 430, 1120, 350, 1280, 450, 1280, 720)
+
+[node name="NearRange" type="Polygon2D" parent="."]
+color = Color(0.12, 0.16, 0.27, 1)
+polygon = PackedVector2Array(0, 720, 0, 580, 220, 480, 420, 550, 600, 470, 800, 540, 1000, 460, 1280, 530, 1280, 720)
+
+[node name="SnowGround" type="ColorRect" parent="."]
+offset_top = 640.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.88, 0.91, 0.95, 1)
+
+[node name="GroundLine" type="ColorRect" parent="."]
+offset_top = 636.0
+offset_right = 1280.0
+offset_bottom = 642.0
+color = Color(0.851, 0.643, 0.255, 1)
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="PlayerToken" type="Node2D" parent="."]
+position = Vector2(640, 545)
+scale = Vector2(0.55, 0.55)
+script = ExtResource("2_tok")
+
+[node name="Body" type="Sprite2D" parent="PlayerToken"]
+texture = ExtResource("3_skin")
+
+[node name="CatchArea" type="Area2D" parent="PlayerToken" groups=["player_catch"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerToken/CatchArea"]
+position = Vector2(0, 20)
+shape = SubResource("CatchRect")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="TitleLabel" type="Label" parent="HudLayer"]
+offset_right = 1280.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.851, 0.643, 0.255, 1)
+theme_override_font_sizes/font_size = 30
+text = "LA TRAVESÍA DE LA CORDILLERA"
+horizontal_alignment = 1
+
+[node name="AltitudeLabel" type="Label" parent="HudLayer"]
+offset_top = 58.0
+offset_right = 1280.0
+offset_bottom = 92.0
+theme_override_colors/font_color = Color(0.949, 0.925, 0.859, 1)
+theme_override_font_sizes/font_size = 22
+text = "Altitud: 2800 m / 5000 m"
+horizontal_alignment = 1
+
+[node name="EnergyLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 100.0
+offset_right = 240.0
+offset_bottom = 132.0
+theme_override_colors/font_color = Color(0.949, 0.925, 0.859, 1)
+theme_override_font_sizes/font_size = 24
+text = "Energía: 100 %"
+
+[node name="EnergyBG" type="ColorRect" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 136.0
+offset_right = 324.0
+offset_bottom = 158.0
+color = Color(0.07, 0.098, 0.19, 1)
+
+[node name="EnergyFill" type="ColorRect" parent="HudLayer/EnergyBG"]
+offset_right = 300.0
+offset_bottom = 22.0
+color = Color(0.851, 0.643, 0.255, 1)
+
+[node name="SuppliesLabel" type="Label" parent="HudLayer"]
+offset_left = 24.0
+offset_top = 164.0
+offset_right = 400.0
+offset_bottom = 196.0
+theme_override_colors/font_color = Color(0.949, 0.925, 0.859, 1)
+theme_override_font_sizes/font_size = 20
+text = "Rescatados: 0"
+
+[node name="TimerLabel" type="Label" parent="HudLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -400.0
+offset_top = 100.0
+offset_right = -24.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(0.851, 0.643, 0.255, 1)
+theme_override_font_sizes/font_size = 26
+text = "Tiempo: 60 s"
+horizontal_alignment = 2
+
+[node name="InstructionLabel" type="Label" parent="HudLayer"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+offset_right = 1280.0
+offset_bottom = -80.0
+theme_override_colors/font_color = Color(0.949, 0.925, 0.859, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_y = 2
+text = "¡Última misión, granadero! Esquivá los riesgos, rescatá suministros y sumá las frutas secas energéticas para recuperar energía. ¡Llegá a la cima!"
+horizontal_alignment = 1
+
+[node name="HurtFlash" type="ColorRect" parent="HudLayer"]
+modulate = Color(1, 1, 1, 0)
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.9, 0.2, 0.15, 1)
+
+[node name="WinLayer" type="CanvasLayer" parent="."]
+visible = false
+layer = 10
+
+[node name="Dim" type="ColorRect" parent="WinLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.92)
+
+[node name="LogroVideo" type="VideoStreamPlayer" parent="WinLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand = true
+stream = ExtResource("4_logro")
+
+[node name="BtnContinue" type="Button" parent="WinLayer"]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -104.0
+offset_right = 190.0
+offset_bottom = -52.0
+theme_override_colors/font_color = Color(0.07, 0.098, 0.19, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.098, 0.19, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.098, 0.19, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("SB_btn")
+theme_override_styles/hover = SubResource("SB_btn")
+theme_override_styles/pressed = SubResource("SB_btn_pressed")
+text = "Recibir mi ascenso"
+
+[node name="FailLayer" type="CanvasLayer" parent="."]
+visible = false
+layer = 10
+
+[node name="Dim" type="ColorRect" parent="FailLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.66)
+
+[node name="Center" type="CenterContainer" parent="FailLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="FailLayer/Center"]
+theme_override_styles/panel = SubResource("SB_panel")
+
+[node name="VBox" type="VBoxContainer" parent="FailLayer/Center/Panel"]
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="FailLayer/Center/Panel/VBox"]
+theme_override_colors/font_color = Color(0.851, 0.643, 0.255, 1)
+theme_override_font_sizes/font_size = 40
+text = "¡CASI LLEGÁS A LA CIMA!"
+horizontal_alignment = 1
+
+[node name="Msg" type="Label" parent="FailLayer/Center/Panel/VBox"]
+theme_override_colors/font_color = Color(0.949, 0.91, 0.839, 1)
+theme_override_font_sizes/font_size = 24
+text = "El granadero no se rinde: la cordillera es dura, pero vos más. ¡Jugá otra vez y llegá a los 5000 metros!"
+horizontal_alignment = 1
+
+[node name="BtnRetry" type="Button" parent="FailLayer/Center/Panel/VBox"]
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.07, 0.098, 0.19, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.098, 0.19, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.098, 0.19, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("SB_btn")
+theme_override_styles/hover = SubResource("SB_btn")
+theme_override_styles/pressed = SubResource("SB_btn_pressed")
+text = "Jugar nuevamente"
