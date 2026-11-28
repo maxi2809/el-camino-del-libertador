@@ -27,7 +27,7 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [node name="Card" type="Button"]
-custom_minimum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(150, 200)
 layout_mode = 2
 theme_override_styles/normal = SubResource("SBF_normal")
 theme_override_styles/hover = SubResource("SBF_hover")

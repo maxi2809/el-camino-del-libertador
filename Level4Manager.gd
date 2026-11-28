@@ -15,11 +15,13 @@ const GOLD := Color(0.851, 0.643, 0.255)
 const RED := Color(0.9, 0.28, 0.22)
 const IVORY := Color(0.949, 0.925, 0.859)
 const GREEN := Color(0.45, 0.85, 0.45)
+const GLOW := preload("res://assets/gdd/hazard_glow.png")
+const PARTICLE := preload("res://assets/gdd/particle_soft.png")
 
 const SUPPLY_ICONS := {
-	"Poncho Cordillerano": preload("res://assets/gdd/collect_poncho.png"),
-	"Pólvora Seca": preload("res://assets/gdd/collect_polvora.png"),
-	"Charqui": preload("res://assets/gdd/collect_charqui.png"),
+	"Poncho Cordillerano": preload("res://assets/gdd/collect_poncho_n1.png"),
+	"Pólvora Seca": preload("res://assets/gdd/collect_polvora_n1.png"),
+	"Charqui": preload("res://assets/gdd/collect_charqui_n1.png"),
 }
 const ENERGIA_NOMBRE := "Frutas Secas Energéticas"
 const ENERGIA_ICONO := preload("res://assets/gdd/collect_energia.png")
@@ -112,15 +114,56 @@ func _spawn_supply() -> void:
 	var c := CollectibleScene.instantiate()
 	c.position = Vector2(randf_range(100.0, 1180.0), -80.0)
 	c.setup(item_name, SUPPLY_ICONS[item_name], randf_range(240.0, 340.0))
+	_fit_icon(c, SUPPLY_ICONS[item_name])
 	# CONNECT_DEFERRED: el procesamiento corre fuera del flush de física
 	c.collected.connect(_on_supply_caught, CONNECT_DEFERRED)
 	collectibles.add_child(c)
+
+func _fit_icon(c: Area2D, tex: Texture2D) -> void:
+	# Las fotos nuevas son más grandes: escala al tamaño de los íconos
+	# originales (160 px) para conservar la zona de captura.
+	var icon: Sprite2D = c.get_node("Icon")
+	icon.scale = Vector2.ONE * (160.0 / maxf(tex.get_width(), tex.get_height()))
 
 func _spawn_energizante() -> void:
 	# Alimento energizante (pasas y nueces): recupera energía perdida
 	var c := CollectibleScene.instantiate()
 	c.position = Vector2(randf_range(100.0, 1180.0), -80.0)
 	c.setup(ENERGIA_NOMBRE, ENERGIA_ICONO, randf_range(200.0, 260.0))
+	_fit_icon(c, ENERGIA_ICONO)
+
+	# Resplandor dorado-verde con latido continuo
+	var glow := Sprite2D.new()
+	glow.texture = GLOW
+	glow.modulate = Color(0.55, 1.0, 0.48, 0.9)
+	glow.scale = Vector2.ONE * 1.5
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.material = mat
+	glow.z_index = -1
+	c.add_child(glow)
+	var tw := glow.create_tween().set_loops()
+	tw.tween_property(glow, "scale", Vector2.ONE * 1.85, 0.65) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(glow, "scale", Vector2.ONE * 1.35, 0.65) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	# Chispas de energía que suben mientras cae
+	var sparks := CPUParticles2D.new()
+	sparks.texture = PARTICLE
+	sparks.amount = 14
+	sparks.lifetime = 0.7
+	sparks.direction = Vector2(0, -1)
+	sparks.spread = 40.0
+	sparks.gravity = Vector2(0, -40)
+	sparks.initial_velocity_min = 25.0
+	sparks.initial_velocity_max = 70.0
+	sparks.scale_amount_min = 0.2
+	sparks.scale_amount_max = 0.5
+	sparks.color = GREEN
+	sparks.emitting = true
+	c.add_child(sparks)
+
 	c.collected.connect(_on_energizante_caught, CONNECT_DEFERRED)
 	collectibles.add_child(c)
 
@@ -147,9 +190,33 @@ func _on_energizante_caught(_item_name: String) -> void:
 		return
 	energia = mini(energia + ENERGIZANTE_RECUPERA, max_energia)
 	_update_hud()
+	_spawn_burst($PlayerToken.global_position + Vector2(0.0, -90.0), GREEN)
 	if has_node("PlayerToken"):
 		$PlayerToken.celebrate()
 		_spawn_float_label("+%d energía ¡%s!" % [ENERGIZANTE_RECUPERA, ENERGIA_NOMBRE], GREEN)
+
+func _spawn_burst(pos: Vector2, color: Color) -> void:
+	# Explosión de chispas al recoger el alimento energizante
+	var burst := CPUParticles2D.new()
+	burst.texture = PARTICLE
+	burst.amount = 22
+	burst.lifetime = 0.6
+	burst.one_shot = true
+	burst.explosiveness = 1.0
+	burst.direction = Vector2(0, -1)
+	burst.spread = 180.0
+	burst.gravity = Vector2(0, 120)
+	burst.initial_velocity_min = 90.0
+	burst.initial_velocity_max = 210.0
+	burst.scale_amount_min = 0.3
+	burst.scale_amount_max = 0.8
+	burst.color = color
+	burst.global_position = pos
+	add_child(burst)
+	burst.emitting = true
+	var tw := create_tween()
+	tw.tween_interval(0.8)
+	tw.tween_callback(burst.queue_free)
 
 func _on_hazard_hit(kind: String) -> void:
 	if not active:

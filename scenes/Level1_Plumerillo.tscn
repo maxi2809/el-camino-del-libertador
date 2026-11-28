@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://Level1Manager.gd" id="1_mgr"]
 [ext_resource type="Script" path="res://PlayerToken.gd" id="2_tok"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/gdd/collect_poncho.png" id="5_icoponcho"]
 [ext_resource type="Texture2D" path="res://assets/gdd/collect_polvora.png" id="6_icopolvora"]
 [ext_resource type="Texture2D" path="res://assets/gdd/collect_charqui.png" id="7_icocharqui"]
+[ext_resource type="Texture2D" path="res://img/cordillera.jpg" id="8_cordillera"]
+[ext_resource type="Script" path="res://scenes/MenuButtons.gd" id="9_menu"]
 
 [sub_resource type="StyleBoxFlat" id="SB_badge"]
 content_margin_left = 14.0
@@ -72,11 +74,14 @@ script = ExtResource("1_mgr")
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
-color = Color(0.0666667, 0.0980392, 0.192157, 1)
+color = Color(0.121569, 0.227451, 0.372549, 1)
 
-[node name="Mountains" type="Polygon2D" parent="."]
-color = Color(0.13, 0.19, 0.35, 1)
-polygon = PackedVector2Array(0, 500, 0, 480, 140, 380, 280, 480, 430, 350, 600, 480, 760, 370, 920, 480, 1080, 390, 1280, 480, 1280, 500)
+[node name="CordilleraBackdrop" type="TextureRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+stretch_mode = 6
+texture = ExtResource("8_cordillera")
 
 [node name="CampGround" type="ColorRect" parent="."]
 offset_right = 1280.0
@@ -108,7 +113,24 @@ texture = ExtResource("3_skin")
 position = Vector2(0, 20)
 shape = SubResource("CatchRect")
 
+[node name="MenuButtons" type="Node" parent="."]
+script = ExtResource("9_menu")
+
 [node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="SaveMenuButton" type="Button" parent="HudLayer" groups=["menu_save_button"]]
+offset_left = 16.0
+offset_top = 664.0
+offset_right = 146.0
+offset_bottom = 704.0
+text = "Guardar"
+
+[node name="MainMenuButton" type="Button" parent="HudLayer" groups=["menu_main_button"]]
+offset_left = 156.0
+offset_top = 664.0
+offset_right = 286.0
+offset_bottom = 704.0
+text = "Menú"
 
 [node name="TopBar" type="HBoxContainer" parent="HudLayer"]
 offset_left = 20.0

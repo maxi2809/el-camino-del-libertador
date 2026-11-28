@@ -71,3 +71,13 @@ theme_override_styles/normal = SubResource("SBF_gold")
 theme_override_styles/pressed = SubResource("SBF_gold")
 theme_override_styles/hover = SubResource("SBF_gold")
 text = "Iniciar Aventura"
+
+[node name="ContinueButton" type="Button" parent="VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0666667, 0.0980392, 0.192157, 1)
+theme_override_styles/normal = SubResource("SBF_gold")
+theme_override_styles/pressed = SubResource("SBF_gold")
+theme_override_styles/hover = SubResource("SBF_gold")
+text = "Continuar partida guardada"

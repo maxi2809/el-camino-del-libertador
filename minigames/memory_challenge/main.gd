@@ -12,7 +12,7 @@ const CARD_BACKS_DIR := "res://assets/gdd/cards_backs"
 @onready var grid = $CenterContainer/GridContainer
 
 var score = 0
-var time_left = 60
+var time_left = 80
 
 var selected_cards = []
 var board_locked = false # Evita clics extra mientras se resuelve una pareja
@@ -27,6 +27,7 @@ var icons = [
 	"granaderos", "granaderos",
 	"andes", "andes",
 	"ciudad", "ciudad",
+	"general", "general",
 ]
 
 func _ready():
@@ -41,8 +42,9 @@ func create_board():
 		grid.add_child(card)
 
 		var front = load("%s/%s.png" % [CARD_ASSETS_DIR, icon_name])
-		# Cada reverso es una ficha del mosaico del logo (4x4):
-		# al armar el tablero completo, se reconstruye la marca del juego.
+		# Cada reverso es una ficha del mosaico del logo (6x3): al armar el
+		# tablero completo se reconstruye la imagen oficial, entera y sin
+		# distorsion. Las 18 teselas son unicas (no se repite ninguna).
 		var back = load("%s/back_tile_%d.png" % [CARD_BACKS_DIR, i])
 
 		card.card_selected.connect(on_card_selected)

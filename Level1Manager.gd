@@ -11,9 +11,9 @@ const GOLD := Color(0.851, 0.643, 0.255)
 const RED := Color(0.9, 0.28, 0.22)
 
 const ITEM_ICONS := {
-	"Poncho Cordillerano": preload("res://assets/gdd/collect_poncho.png"),
-	"Pólvora Seca": preload("res://assets/gdd/collect_polvora.png"),
-	"Charqui": preload("res://assets/gdd/collect_charqui.png"),
+	"Poncho Cordillerano": preload("res://assets/gdd/collect_poncho_n1.png"),
+	"Pólvora Seca": preload("res://assets/gdd/collect_polvora_n1.png"),
+	"Charqui": preload("res://assets/gdd/collect_charqui_n1.png"),
 }
 
 @export var required_per_item: int = 5
@@ -83,6 +83,11 @@ func _spawn_next() -> void:
 	var c := CollectibleScene.instantiate()
 	c.position = Vector2(randf_range(100.0, 1180.0), -80.0)
 	c.setup(item_name, ITEM_ICONS[item_name], randf_range(fall_speed_min, fall_speed_max))
+	# Las fotos nuevas son más grandes: las escalamos al tamaño de los íconos
+	# originales (160 px) para que conserven la zona de captura del juego.
+	var tex: Texture2D = ITEM_ICONS[item_name]
+	var icon: Sprite2D = c.get_node("Icon")
+	icon.scale = Vector2.ONE * (160.0 / maxf(tex.get_width(), tex.get_height()))
 	# CONNECT_DEFERRED: el procesamiento corre fuera del flush de física
 	c.collected.connect(_on_collectible_caught, CONNECT_DEFERRED)
 	c.missed.connect(_on_collectible_missed, CONNECT_DEFERRED)

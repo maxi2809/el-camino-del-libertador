@@ -4,7 +4,7 @@
 # recorrido, el rango y las estadísticas, sobre el logo del juego de fondo.
 extends Control
 
-const MISSIONS_TOTAL := 4
+const MISSIONS_TOTAL := 5
 
 @onready var recorrido_label: Label = $Margin/VBoxContainer/BottomRow/RecorridoBox/RecorridoLabel
 @onready var rank_label: Label = $Margin/VBoxContainer/BottomRow/RangoBox/RankLabel
@@ -62,6 +62,8 @@ func _fill_recorrido() -> void:
 		lines.append("✔ Desafío de memoria histórica")
 	if GameManager.completed_minigames >= 4:
 		lines.append("✔ Travesía de la cordillera — valentía")
+	if GameManager.completed_minigames >= 5:
+		lines.append("✔ Asalto al campamento realista — artillería")
 	for i in range(GameManager.completed_minigames + 1, MISSIONS_TOTAL + 1):
 		lines.append("○ Misión %d: por escribirse en la historia" % i)
 	recorrido_label.text = "\n".join(lines)

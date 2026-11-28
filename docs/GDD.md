@@ -79,8 +79,14 @@ Splash (sting sincronizado) → Login → Creación de avatar
   → N2 Consejo del Saber ──────────► ⭐⭐ CABO
   → N3 Desafío de memoria ─────────► ⭐⭐⭐ SARGENTO
   → N4 Travesía de la Cordillera ──► ⭐⭐⭐⭐⭐ GRANADERO HONORARIO
+  → N5 El cañón de Chacabuco (asalto al campamento realista)
   → MUSEO DEL LIBERTADOR (meta final) → "Volver al inicio" reinicia
 ```
+
+> **Controles de partida**: todos los niveles incluyen **«Guardar partida»**
+> (progreso, rango, avatar y puntaje en `user://partida_guardada.json`) y
+> **«Menú principal»** (guarda y vuelve al Login). El Login ofrece
+> **«Continuar partida guardada»** para retomar desde la misión pendiente.
 
 ## 6. Misiones
 
@@ -89,6 +95,8 @@ Splash (sting sincronizado) → Login → Creación de avatar
   posiciones X aleatorias, moviendo al granadero con **← → / A–D**.
 - **Consigna**: 5 de cada suministro — *Poncho Cordillerano, Pólvora Seca,
   Charqui* (15 en total) en **90 segundos**.
+- **Arte**: fondo de la **cordillera** (`img/cordillera.jpg`) a pantalla
+  completa, con los suministros en fotos recortadas sin fondo.
 - **Reglas**:
   - El ítem que toca el suelo **no se pierde**: vuelve a la lista y cae de nuevo.
   - El tiempo restante se pone **rojo** en los últimos 15 s.
@@ -110,12 +118,28 @@ Splash (sting sincronizado) → Login → Creación de avatar
 - **Cierre**: video del logro + «Recibir mi ascenso».
 
 ### 🃏 Nivel 3 — Desafío de memoria histórica *(implementado)*
-- **Mecánica**: memorama 4×4 con **reversos del mosaico del logo oficial**.
+- **Mecánica**: memorama **6×3 (18 cartas / 9 parejas)** con **80 segundos**
+  para completarlo y la nueva carta del **General**. Los reversos son **18 teselas únicas** recortadas del logo
+  oficial en alta resolución: al acomodar el tablero se reconstruye la imagen
+  **completa y sin distorsión**. Las cartas son verticales (150×200) para
+  conservar la proporción 3:2 del logo.
 - **HUD**: puntaje animado y tiempo (rojo en los últimos 10 s), grilla centrada.
+- **Fondo**: **azul militar** (`#1F3A5F`) liso, para que el mosaico de los
+  reversos sea el protagonista.
 
 ### 🗺️ Nivel 4 — La Travesía de la Cordillera *(implementado)*
 - **Mecánica**: el granadero escala hacia la cima de los Andes (2.800 m →
   5.000 m en 60 segundos), moviéndose con **← → / A–D**.
+- **Arte**: fondo de la **cordillera** (`img/cordillera.jpg`) a pantalla
+  completa, con suministros en fotos recortadas (sin fondo), igual que en el
+  Nivel 1.
+- **Riesgos con identidad propia**: cada uno tiene textura, color y partículas
+  distintas — *Derrumbe* (rocas y polvo ámbar), *Ventisca* (remolino de nieve
+  azulada) y *Abismo* (grieta violeta con chispas). Todos llevan un resplandor
+  pulsante y una explosión de partículas al impactar.
+- **Alimento energizante «Frutas Secas Energéticas»**: medalla dorada con
+  frutas, resplandor verde pulsante y chispas ascendentes; al recogerlo
+  estalla en partículas verdes y el avatar celebra.
 - **Riesgos que caen desde arriba**: *Derrumbe*, *Ventisca* y *Abismo* — cada
   vez más frecuentes a medida que se sube (intervalo 2,4 s → 1,0 s). Si
   alcanzan al avatar, se resta **energía (−30)** (destello rojo).
@@ -131,6 +155,26 @@ Splash (sting sincronizado) → Login → Creación de avatar
 - **Derrota** (energía en cero): mensaje motivador + **«Jugar nuevamente»**.
 - **Parámetros exportables**: `traverse_time` (60), `start_altitude` (2800),
   `summit_altitude` (5000), `max_energia` (100).
+
+### 💥 Nivel 5 — El cañón de Chacabuco *(implementado)*
+- **Mecánica**: el granadero **carga un cañón** y derriba el campamento
+  realista. **↑/↓** ajustan el ángulo (12°–78°) y mantener **ESPACIO** (o clic
+  izquierdo) llena la barra de carga; al soltar se dispara. Una línea guía
+  muestra la trayectoria estimada.
+- **Consigna**: derribar **8 estructuras** antes de que el **contador llegue a
+  100** (sube de a 1 por segundo) — tiendas, barricadas, carretas, polvorines
+  y la bandera realista (objetivo de mayor puntaje). Cada estructura se
+  desploma con partículas y suma 80–200 puntos.
+- **Arte**: fondo del **campamento realista al atardecer** a pantalla completa,
+  sprites propios del cañón, la bala y cada estructura destructible, y el
+  **granadero operando el cañón** (respira suavemente y retrocede al disparar).
+- **HUD**: contador **0 → 100**, estructuras derribadas, ángulo, barra de carga
+  e instrucciones.
+- **Victoria**: video del logro en pantalla completa (una sola vez, música
+  silenciada) + **«Ver mi ascenso»** → pantalla de rango → Museo.
+- **Derrota** (tiempo agotado): mensaje motivador + **«Jugar nuevamente»**.
+- **Parámetros**: `COUNT_LIMIT` (100), `CHARGE_TIME` (1,3 s para carga máxima),
+  velocidad de salida 380–900 px/s, gravedad 720 px/s².
 
 ### 🏛️ Meta final — Museo del Libertador *(implementado)*
 - **Video de la ceremonia de entrega del diploma** como pieza central (640×360, en bucle).
@@ -161,6 +205,7 @@ Splash (sting sincronizado) → Login → Creación de avatar
 | Elemento | Definición |
 |---|---|
 | Azul Noche | `#111931` — fondos, cielo |
+| Azul Militar | `#1F3A5F` — fondo del desafío de memoria |
 | Oro Libertador | `#D9A441` — títulos, bordes, botones, medallas |
 | Marfil Histórico | `#F2E8D5` — textos sobre azul |
 | Tipografías | Cinzel (títulos), Montserrat (UI), Nunito (cuerpo) — pendiente de instalación |
